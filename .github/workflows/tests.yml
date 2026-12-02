@@ -41,7 +41,7 @@ jobs:
           done
 
   unittest:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -49,6 +49,12 @@ jobs:
         # it's the floor; the newer versions catch anything that only works
         # there.
         python-version: ["3.9", "3.11", "3.13"]
+        include:
+          # ubuntu-latest is Ubuntu 26.04 now, and actions/setup-python has no
+          # 3.9 build for it, so the floor job runs on 24.04 until that image
+          # is retired.
+          - python-version: "3.9"
+            os: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
